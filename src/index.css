@@ -1,3 +1,77 @@
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+  Tokens de MiguelDev (formato "R G B").
+  Paleta de marca: Graphite #17191C, Dark Surface #282C31, Warm White #F4F3EF,
+  Pure White #FFFFFF, Electric Lime #A3E635, Steel Gray #73777F.
+
+  Steel Gray y el lime no alcanzan contraste AA como texto sobre los fondos
+  (medido: steel 4.05:1 en claro / 3.92:1 en oscuro; lime 1.36:1 sobre Warm White),
+  por eso existen --muted y --accent-text derivados para texto.
+*/
+@layer base {
+  :root {
+    --bg: 244 243 239;          /* Warm White */
+    --surface: 255 255 255;     /* Pure White */
+    --surface-2: 236 235 229;
+    --fg: 23 25 28;             /* Graphite */
+    --muted: 90 94 102;         /* texto secundario (6.5:1 sobre Pure White) */
+    --line: 217 216 210;
+    --steel: 115 119 127;       /* Steel Gray: solo bordes e íconos decorativos */
+    --accent: 163 230 53;       /* Electric Lime: relleno */
+    --accent-fg: 23 25 28;      /* texto sobre relleno lime (11.7:1) */
+    --accent-text: 63 98 18;    /* lime oscuro para texto/enlaces (7.1:1 sobre Pure White) */
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 23 25 28;             /* Graphite */
+    --surface: 40 44 49;        /* Dark Surface */
+    --surface-2: 32 35 39;
+    --fg: 244 243 239;          /* Warm White */
+    --muted: 161 165 172;       /* texto secundario (5.7:1 sobre Dark Surface) */
+    --line: 58 63 70;
+    --steel: 115 119 127;
+    --accent: 163 230 53;
+    --accent-fg: 23 25 28;
+    --accent-text: 163 230 53;  /* lime directo (9.3:1 sobre Dark Surface) */
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-padding-top: 5rem; /* compensa el navbar fijo al navegar por ancla */
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-text;
+  }
+
+  /* Movimiento solo si el usuario no pidió reducirlo */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+  }
+}

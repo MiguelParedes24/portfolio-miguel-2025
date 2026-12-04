@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X, Code2 } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,45 +13,56 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 dark:bg-slate-900/80 dark:border-slate-800 transition-colors duration-300">
+    <nav aria-label="Principal" className="fixed w-full z-50 bg-bg/80 backdrop-blur-md border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Code2 className="h-8 w-8 text-indigo-600 dark:text-indigo-400" />
-            <span className="font-bold text-xl text-slate-800 dark:text-white">MiguelDev</span>
+            <Code2 className="h-8 w-8 text-accent-text" aria-hidden="true" />
+            <span className="font-display font-bold text-xl">MiguelDev</span>
           </div>
-          
+
           {/* Menú Escritorio */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex items-center space-x-8">
             {links.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                className="text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors font-medium"
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-muted hover:text-accent-text transition-colors font-medium"
               >
                 {link.name}
               </a>
             ))}
+            <ThemeToggle />
           </div>
 
-          {/* Botón Móvil */}
-          <button onClick={() => setIsOpen(!isOpen)} className="md:hidden p-2 text-slate-600 dark:text-slate-300">
-            {isOpen ? <X /> : <Menu />}
-          </button>
+          {/* Controles Móvil */}
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isOpen}
+              aria-controls="menu-movil"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-fg"
+            >
+              {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Menú Móvil */}
       {isOpen && (
-        <div className="md:hidden bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800">
+        <div id="menu-movil" className="md:hidden bg-bg border-b border-line">
           <div className="px-4 pt-2 pb-4 space-y-1">
             {links.map((link) => (
               <a 
                 key={link.name} 
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-3 py-2 text-base font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md"
+                className="block px-3 py-2 text-base font-medium text-muted hover:text-accent-text hover:bg-surface rounded-md"
               >
                 {link.name}
               </a>

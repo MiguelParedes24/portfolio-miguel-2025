@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Aplica el tema antes del primer render para evitar el parpadeo.
+      // Prioridad: preferencia guardada > preferencia del sistema.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        } catch (e) {}
+      })();
+    </script>
     <meta name="description" content="Portafolio de Miguel Paredes, Analista Programador Universitario y Desarrollador FullStack. Proyectos en React, Laravel y PHP." />
     <title>Portafolio | Miguel Paredes</title>
   </head>
