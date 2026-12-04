@@ -4,7 +4,7 @@ import ProjectLinks from './ProjectLinks';
 import ProjectVisual from './ProjectVisual';
 
 const FeaturedProjectCard = ({ project }) => (
-  <article className="grid gap-6 rounded-md border border-line bg-surface p-5 transition-colors duration-200 hover:border-accent-text md:grid-cols-12 md:gap-8 md:p-6">
+  <article className="grid gap-6 rounded-md border border-line bg-surface p-5 transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5 md:grid-cols-12 md:gap-8 md:p-6">
     <ProjectVisual project={project} className="min-h-40 md:col-span-4" />
 
     <div className="flex flex-col md:col-span-8">
@@ -47,7 +47,9 @@ const FeaturedProjectCard = ({ project }) => (
         )}
         {project.stack && (
           <div>
-            <dt className="font-mono text-xs uppercase tracking-widest text-muted">Tecnologías</dt>
+            <dt className="font-mono text-xs uppercase tracking-widest text-muted">
+              {project.stackLabel ?? 'Tecnologías'}
+            </dt>
             <dd className="mt-2">
               <ul className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (

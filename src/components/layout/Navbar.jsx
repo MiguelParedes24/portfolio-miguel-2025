@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navLinks } from '../../data/navigation';
+import { useActiveSection } from '../../hooks/useActiveSection';
 import ThemeToggle from './ThemeToggle';
+
+const sectionIds = navLinks.map((link) => link.href.slice(1));
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const activeId = useActiveSection(sectionIds);
   const menuButtonRef = useRef(null);
 
   // Cierra el menú móvil con Escape y devuelve el foco al botón.
@@ -37,7 +41,8 @@ const Navbar = () => {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-muted transition-colors duration-200 hover:text-accent-text"
+                  aria-current={activeId === link.href.slice(1) ? 'location' : undefined}
+                  className="border-b-2 border-transparent py-1 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent-text aria-[current=location]:border-accent-text aria-[current=location]:text-fg"
                 >
                   {link.name}
                 </a>
@@ -72,7 +77,8 @@ const Navbar = () => {
                 <a
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="block rounded-md px-3 py-3 font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-accent-text"
+                  aria-current={activeId === link.href.slice(1) ? 'location' : undefined}
+                  className="block rounded-md px-3 py-3 font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-accent-text aria-[current=location]:bg-surface aria-[current=location]:text-fg"
                 >
                   {link.name}
                 </a>

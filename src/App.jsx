@@ -11,8 +11,14 @@ function App() {
 
   return (
     <div className="min-h-screen bg-bg text-fg">
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-md bg-accent px-4 py-2 font-display font-medium text-accent-fg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-4 focus:py-2"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Skills />

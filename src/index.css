@@ -75,3 +75,29 @@
     }
   }
 }
+
+/* Aparición gradual de secciones: solo existe si el movimiento no está reducido.
+   Con prefers-reduced-motion: reduce, .reveal no tiene estilos y todo se ve de inmediato. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Con movimiento reducido se anulan transiciones y animaciones restantes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

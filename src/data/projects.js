@@ -2,7 +2,7 @@
 //
 // Campos:
 //   id, name, kind ('featured' | 'secondary'), type, status?, summary   → obligatorios
-//   problem?, features?, featuresLabel?, role?, stack?, repo?, demo?, demoNote?, image?  → opcionales
+//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, image?  → opcionales
 // Los campos opcionales solo se muestran si existen: no se completan con suposiciones.
 // `image` espera una captura real (import desde src/assets/images/projects/).
 
@@ -17,9 +17,9 @@ export const projects = [
     id: "caesartalk",
     name: "CaesarTalk",
     kind: "featured",
-    type: "Proyecto personal",
+    type: "Proyecto académico",
+    status: "completed",
     summary: "Sistema web de mensajería con cifrado César para el envío seguro de mensajes.",
-    role: "Proyecto personal.",
     stack: ["PHP", "Laravel", "MySQL", "JavaScript", "TailwindCSS"],
     repo: "https://github.com/MiguelParedes24/CaesarTalk",
     demo: "https://caesartalk-demo.onrender.com",
@@ -29,11 +29,12 @@ export const projects = [
     id: "busify",
     name: "Busify",
     kind: "featured",
-    type: "Proyecto en equipo",
+    type: "Proyecto académico en equipo",
+    status: "completed",
     summary:
       "Sistema de gestión de transporte escolar desarrollado por un equipo de 5 integrantes con metodología Agile.",
     problem: "Organizar y gestionar el transporte escolar.",
-    role: "Desarrollador. Me encargué de las rutas, aporté en el diseño y mantuve una comunicación efectiva con el equipo.",
+    role: "Desarrollador. Me encargué de las rutas del sistema, aporté en el diseño y mantuve una comunicación efectiva con el equipo.",
     stack: ["PHP", "Laravel", "MySQL", "Bootstrap", "JavaScript"],
   },
   {
@@ -70,6 +71,8 @@ export const projects = [
       "Reportes y estadísticas",
       "Modo online/offline y sincronización",
     ],
+    stackLabel: "Stack previsto",
+    stack: ["TypeScript", "Next.js", "Node.js", "NestJS"],
   },
   {
     id: "supportdesk-ai",
@@ -79,5 +82,7 @@ export const projects = [
     status: "planned",
     summary: "Plataforma de soporte técnico asistido por inteligencia artificial. Está en definición del MVP y diseño de arquitectura.",
     problem: "Ayudar a una organización a brindar soporte técnico.",
+    stackLabel: "Stack previsto",
+    stack: ["TypeScript", "Next.js", "Node.js", "NestJS", "Agentes de IA"],
   },
 ];

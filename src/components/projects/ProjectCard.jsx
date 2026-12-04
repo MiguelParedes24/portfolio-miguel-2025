@@ -4,7 +4,7 @@ import ProjectLinks from './ProjectLinks';
 
 // Tarjeta compacta para proyectos secundarios o todavía no terminados.
 const ProjectCard = ({ project }) => (
-  <article className="flex flex-col rounded-md border border-line bg-surface p-6 transition-colors duration-200 hover:border-accent-text">
+  <article className="flex flex-col rounded-md border border-line bg-surface p-6 transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5">
     <div className="flex flex-wrap items-center gap-2">
       <Tag>{project.type}</Tag>
       {project.status && <Tag variant="accent">{projectStatuses[project.status]}</Tag>}
@@ -30,13 +30,18 @@ const ProjectCard = ({ project }) => (
     )}
 
     {project.stack && (
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <li key={tech}>
-            <Tag variant="accent">{tech}</Tag>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4">
+        <h4 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
+          {project.stackLabel ?? 'Tecnologías'}
+        </h4>
+        <ul className="flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <li key={tech}>
+              <Tag variant="accent">{tech}</Tag>
+            </li>
+          ))}
+        </ul>
+      </div>
     )}
 
     {(project.repo || project.demo) && (

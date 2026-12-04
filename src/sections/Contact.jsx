@@ -32,7 +32,7 @@ const Contact = () => (
               href={link.href}
               {...(link.download ? { download: link.download } : {})}
               {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group flex items-center gap-4 rounded-md border border-line bg-surface p-5 transition-colors duration-200 hover:border-accent-text"
+              className="group flex items-center gap-4 rounded-md border border-line bg-surface p-5 transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-surface-2 text-accent-text">
                 <Icon size={20} aria-hidden="true" />
