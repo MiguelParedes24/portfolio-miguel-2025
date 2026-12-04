@@ -1,7 +1,7 @@
-import React from 'react';
 import { Download, Eye } from 'lucide-react';
-// Importamos el archivo PDF como si fuera una imagen
-import cvFile from '../assets/CV-ParedesMiguel.pdf';
+import { personalData } from '../data/personalData';
+
+const { cvPath: cvFile, cvFileName } = personalData;
 
 const CV = () => {
   return (
@@ -12,11 +12,11 @@ const CV = () => {
         </h2>
         
         {/* Contenedor de Botones */}
-        <div className="flex justify-center gap-6 mb-10">
+        <div className="flex justify-center gap-6 flex-wrap">
           {/* Botón Descargar */}
           <a 
             href={cvFile} 
-            download="CV-ParedesMiguel.pdf"
+            download={cvFileName}
             className="flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full transition-all shadow-lg hover:shadow-indigo-500/30 transform hover:-translate-y-1"
           >
             <Download size={20} />
@@ -33,21 +33,6 @@ const CV = () => {
             <Eye size={20} />
             Ver Online
           </a>
-        </div>
-
-        {/* Visor del PDF (Iframe) */}
-        <div className="relative w-full max-w-4xl mx-auto h-[600px] rounded-xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 bg-slate-800">
-          <iframe 
-            src={cvFile} 
-            className="w-full h-full" 
-            title="CV-ParedesMiguel"
-          >
-            {/* Texto alternativo si el navegador no soporta iframes */}
-            <p className="text-white text-center p-10">
-              Tu navegador no soporta la visualización de PDFs. 
-              <a href={cvFile} className="text-indigo-400 underline ml-1">Descárgalo aquí</a>.
-            </p>
-          </iframe>
         </div>
 
       </div>

@@ -1,5 +1,11 @@
-import React from 'react';
-import { skills } from '../data/portfolioData';
+import { Layout, Database, Terminal } from 'lucide-react';
+import { skills } from '../data/skills';
+
+const categoryIcons = {
+  frontend: Layout,
+  backend: Database,
+  tools: Terminal,
+};
 
 const Skills = () => {
   return (
@@ -10,10 +16,12 @@ const Skills = () => {
         </h2>
         
         <div className="grid md:grid-cols-3 gap-8">
-          {skills.map((skill, idx) => (
-            <div key={idx} className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-indigo-500/30 transition-colors">
+          {skills.map((skill) => {
+            const Icon = categoryIcons[skill.id];
+            return (
+            <div key={skill.id} className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-indigo-500/30 transition-colors">
               <div className="flex items-center gap-3 mb-6 text-indigo-600 dark:text-indigo-400">
-                <skill.icon size={28} />
+                <Icon size={28} />
                 <h3 className="font-bold text-xl">{skill.category}</h3>
               </div>
               
@@ -28,7 +36,8 @@ const Skills = () => {
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

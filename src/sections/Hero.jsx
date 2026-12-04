@@ -1,9 +1,6 @@
-import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { personalData } from '../data/portfolioData';
-
-// 1. IMPORTANTE: Importamos la foto aquí
-import profilePic from '../assets/foto-perfil.jpeg';
+import { personalData } from '../data/personalData';
+import profilePic from '../assets/images/profile/foto-perfil.jpeg';
 
 const Hero = () => {
   return (

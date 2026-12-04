@@ -1,6 +1,5 @@
-import React from 'react';
-import { projects } from '../data/portfolioData';
-import { Github, Globe, KeyRound } from 'lucide-react'; // Agregamos icono de llave
+import { projects } from '../data/projects';
+import { Code2, Github, Globe } from 'lucide-react';
 
 const Projects = () => {
   return (
@@ -11,13 +10,13 @@ const Projects = () => {
         </h2>
         
         <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <div key={idx} className="group bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 flex flex-col hover:border-indigo-500 transition-colors shadow-sm hover:shadow-lg">
+          {projects.map((project) => (
+            <div key={project.id}className="group bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 flex flex-col hover:border-indigo-500 transition-colors shadow-sm hover:shadow-lg">
               
               {/* Header: Icono y Links */}
               <div className="flex justify-between items-start mb-6">
                 <div className="p-3 rounded-xl bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
-                  <project.icon size={32} />
+                  <Code2 size={32} />
                 </div>
                 <div className="flex gap-3">
                   {project.repo && (
@@ -41,25 +40,6 @@ const Projects = () => {
                 {project.desc}
               </p>
 
-              {/* NUEVO: Bloque de Credenciales Dinámico */}
-              {project.credentials && (
-                <div className="mb-6 bg-slate-100 dark:bg-slate-900/50 rounded-lg p-4 border border-slate-200 dark:border-slate-700 text-sm">
-                  <div className="flex items-center gap-2 mb-2 text-indigo-600 dark:text-indigo-400 font-semibold">
-                    <KeyRound size={16} />
-                    <span>Acceso Demo:</span>
-                  </div>
-                  <div className="space-y-2">
-                    {project.credentials.map((cred, i) => (
-                      <div key={i} className="flex flex-wrap justify-between items-center text-slate-600 dark:text-slate-400 font-mono text-xs sm:text-sm bg-white dark:bg-slate-800 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700">
-                        <span className="font-bold text-slate-800 dark:text-slate-200">{cred.label}:</span>
-                        <span className="select-all">User: {cred.user}</span>
-                        <span className="select-all border-l border-slate-300 dark:border-slate-600 pl-2">Pass: {cred.pass}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              
               {/* Footer: Tags */}
               <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200 dark:border-slate-700 mt-auto">
                 {project.tech.map((t) => (

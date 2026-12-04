@@ -1,5 +1,4 @@
-import React from 'react';
-import { personalData } from '../data/portfolioData';
+import { personalData } from '../../data/personalData';
 
 const Footer = () => {
   return (
