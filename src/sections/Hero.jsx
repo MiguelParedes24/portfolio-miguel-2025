@@ -13,29 +13,31 @@ const socialLinks = [
 const Hero = () => (
   <section
     id="home"
-    className="bg-[radial-gradient(60%_55%_at_80%_35%,rgb(var(--violet)/0.16),transparent)] px-4 pb-16 pt-24 sm:px-6 md:pb-24 md:pt-28 lg:px-8"
+    className="relative overflow-hidden bg-[radial-gradient(60%_55%_at_80%_35%,rgb(var(--violet)/0.16),transparent)] pt-16 md:flex md:min-h-[44rem] md:items-center md:pt-20"
   >
-    <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-12 md:gap-10">
-      {/* Escena con personaje guía */}
-      <div className="md:order-last md:col-span-6">
-        <div className="panel relative overflow-hidden p-1.5">
-          <img
-            src={scene}
-            alt="Ilustración pixel art: Miguel sentado en una escalinata frente a una ciudad futurista, con su laptop y una taza de café."
-            width="645"
-            height="592"
-            fetchPriority="high"
-            className="block h-auto w-full rounded-lg"
-          />
-          <GuideBubble className="absolute left-[24%] top-[30%] w-[44%]">
-            ¡Hola! Acá podés ver mis proyectos.
-          </GuideBubble>
-        </div>
-        <p className="mt-2 text-right text-xs text-muted">Ilustración conceptual</p>
+    {/* Escena de fondo: a la derecha en escritorio, arriba en móvil. Se funde con el fondo de la página. */}
+    <div className="relative md:absolute md:inset-y-0 md:right-0">
+      <div className="scene-fade relative aspect-[645/592] w-full md:h-full md:w-auto">
+        <img
+          src={scene}
+          alt="Ilustración pixel art: Miguel sentado en una escalinata frente a una ciudad futurista, con su laptop y una taza de café."
+          width="645"
+          height="592"
+          fetchPriority="high"
+          className="block h-full w-full"
+        />
+        <GuideBubble className="absolute left-[24%] top-[30%] w-[44%]">
+          ¡Hola! Acá podés ver mis proyectos.
+        </GuideBubble>
       </div>
+      <p className="absolute bottom-6 right-3 rounded bg-night/70 px-2 py-0.5 text-xs text-[rgb(200_208_235)]">
+        Ilustración conceptual
+      </p>
+    </div>
 
+    <div className="relative mx-auto -mt-2 w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 md:mt-0 md:pt-0 md:pb-0 lg:px-8">
       {/* Presentación */}
-      <div className="md:col-span-6">
+      <div className="md:max-w-[28rem] lg:max-w-[32rem]">
         <p className="inline-flex items-center gap-2 rounded-md border border-accent-text/40 px-3 py-1.5 font-pixel text-sm text-accent-text">
           <TerminalSquare size={16} aria-hidden="true" />
           Desarrollador web
