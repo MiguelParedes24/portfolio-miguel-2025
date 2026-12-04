@@ -1,76 +1,87 @@
-import { useState } from 'react';
-import { Menu, X, Code2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { navLinks } from '../../data/navigation';
 import ThemeToggle from './ThemeToggle';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const links = [
-    { name: "Inicio", href: "#home" },
-    { name: "Habilidades", href: "#skills" },
-    { name: "Proyectos", href: "#projects" },
-    { name: "Trayectoria", href: "#experience" },
-    { name: "Curriculum Vitae", href: "#cv" },
-  ];
+  const menuButtonRef = useRef(null);
+
+  // Cierra el menú móvil con Escape y devuelve el foco al botón.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   return (
-    <nav aria-label="Principal" className="fixed w-full z-50 bg-bg/80 backdrop-blur-md border-b border-line">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <Code2 className="h-8 w-8 text-accent-text" aria-hidden="true" />
-            <span className="font-display font-bold text-xl">MiguelDev</span>
-          </div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href="#home" className="flex items-center gap-2.5 font-display text-xl font-bold">
+          <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-accent" />
+          <span>
+            Miguel<span className="text-accent-text">Dev</span>
+          </span>
+        </a>
 
-          {/* Menú Escritorio */}
-          <div className="hidden md:flex items-center space-x-8">
-            {links.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-muted hover:text-accent-text transition-colors font-medium"
-              >
-                {link.name}
-              </a>
+        {/* Escritorio */}
+        <div className="hidden items-center gap-8 md:flex">
+          <ul className="flex items-center gap-8">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-sm font-medium text-muted transition-colors duration-200 hover:text-accent-text"
+                >
+                  {link.name}
+                </a>
+              </li>
             ))}
-            <ThemeToggle />
-          </div>
-
-          {/* Controles Móvil */}
-          <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
-              aria-expanded={isOpen}
-              aria-controls="menu-movil"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-fg"
-            >
-              {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            </button>
-          </div>
+          </ul>
+          <ThemeToggle />
         </div>
-      </div>
 
-      {/* Menú Móvil */}
+        {/* Móvil */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isOpen}
+            aria-controls="menu-movil"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-steel/40 text-fg"
+          >
+            {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
+        </div>
+      </nav>
+
       {isOpen && (
-        <div id="menu-movil" className="md:hidden bg-bg border-b border-line">
-          <div className="px-4 pt-2 pb-4 space-y-1">
-            {links.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block px-3 py-2 text-base font-medium text-muted hover:text-accent-text hover:bg-surface rounded-md"
-              >
-                {link.name}
-              </a>
+        <div id="menu-movil" className="border-t border-line bg-bg md:hidden">
+          <ul className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="block rounded-md px-3 py-3 font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-accent-text"
+                >
+                  {link.name}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
