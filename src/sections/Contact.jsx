@@ -32,7 +32,7 @@ const Contact = () => (
               href={link.href}
               {...(link.download ? { download: link.download } : {})}
               {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group flex items-center gap-4 rounded-md border border-line bg-surface p-5 transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5"
+              className="group flex items-center gap-3 rounded-md border border-line bg-surface p-4 transition sm:gap-4 sm:p-5 duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-surface-2 text-accent-text">
                 <Icon size={20} aria-hidden="true" />
@@ -41,7 +41,7 @@ const Contact = () => (
                 <span className="block font-mono text-xs uppercase tracking-widest text-muted">
                   {link.label}
                 </span>
-                <span className="block font-medium [overflow-wrap:anywhere]">{link.value}</span>
+                <span className="block text-sm font-medium [overflow-wrap:anywhere] sm:text-base">{link.value}</span>
               </span>
               <ArrowUpRight
                 size={18}
