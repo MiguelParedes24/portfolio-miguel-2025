@@ -1,8 +1,8 @@
-import { Download, Github, Linkedin, Mail } from 'lucide-react';
+import { Download, Github, Linkedin, Mail, TerminalSquare } from 'lucide-react';
 import { personalData } from '../data/personalData';
-import profilePic from '../assets/images/profile/foto-perfil.jpeg';
+import scene from '../assets/images/hero/escena.webp';
 import Button from '../components/common/Button';
-import Tag from '../components/common/Tag';
+import GuideBubble from '../components/common/GuideBubble';
 
 const socialLinks = [
   { label: 'GitHub', href: personalData.github, icon: Github },
@@ -11,27 +11,49 @@ const socialLinks = [
 ];
 
 const Hero = () => (
-  <section id="home" className="px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-36 lg:px-8">
-    <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-12 md:gap-8">
-      {/* Presentación */}
-      <div className="md:col-span-7">
-        <Tag variant="accent">{personalData.status}</Tag>
+  <section
+    id="home"
+    className="bg-[radial-gradient(60%_55%_at_80%_35%,rgb(var(--violet)/0.16),transparent)] px-4 pb-16 pt-24 sm:px-6 md:pb-24 md:pt-28 lg:px-8"
+  >
+    <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-12 md:gap-10">
+      {/* Escena con personaje guía */}
+      <div className="md:order-last md:col-span-6">
+        <div className="panel relative overflow-hidden p-1.5">
+          <img
+            src={scene}
+            alt="Ilustración pixel art: Miguel sentado en una escalinata frente a una ciudad futurista, con su laptop y una taza de café."
+            width="645"
+            height="592"
+            fetchPriority="high"
+            className="block h-auto w-full rounded-lg"
+          />
+          <GuideBubble className="absolute left-[24%] top-[30%] w-[44%]">
+            ¡Hola! Acá podés ver mis proyectos.
+          </GuideBubble>
+        </div>
+        <p className="mt-2 text-right text-xs text-muted">Ilustración conceptual</p>
+      </div>
 
-        <h1 className="mt-6 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-          {personalData.name}
+      {/* Presentación */}
+      <div className="md:col-span-6">
+        <p className="inline-flex items-center gap-2 rounded-md border border-accent-text/40 px-3 py-1.5 font-pixel text-sm text-accent-text">
+          <TerminalSquare size={16} aria-hidden="true" />
+          Desarrollador web
+        </p>
+
+        <h1 className="mt-5 text-5xl font-bold leading-[1.02] sm:text-6xl">
+          Hola, soy <span className="text-accent-text">Miguel.</span>
         </h1>
 
-        <p className="mt-4 font-mono text-sm text-muted sm:text-base">
+        <p className="mt-4 font-display text-lg text-muted">
+          {personalData.name}
+          <span aria-hidden="true" className="mx-2">·</span>
           {personalData.title}
-          <span aria-hidden="true" className="mx-2">/</span>
-          {personalData.subtitle}
         </p>
 
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          {personalData.intro}
-        </p>
+        <p className="mt-4 max-w-md leading-relaxed text-muted">{personalData.intro}</p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button href="#projects">Ver proyectos</Button>
           <Button href={personalData.cvPath} variant="secondary" download={personalData.cvFileName}>
             <Download size={16} aria-hidden="true" />
@@ -39,7 +61,7 @@ const Hero = () => (
           </Button>
         </div>
 
-        <ul className="mt-8 flex items-center gap-3">
+        <ul className="mt-7 flex items-center gap-3">
           {socialLinks.map(({ label, href, icon }) => {
             const Icon = icon;
             return (
@@ -49,7 +71,7 @@ const Hero = () => (
                   aria-label={label}
                   title={label}
                   {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-steel/40 text-fg transition-colors duration-200 hover:border-accent-text hover:text-accent-text"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-fg transition-colors duration-200 hover:border-accent-text hover:text-accent-text"
                 >
                   <Icon size={18} aria-hidden="true" />
                 </a>
@@ -57,23 +79,6 @@ const Hero = () => (
             );
           })}
         </ul>
-      </div>
-
-      {/* Fotografía con marco geométrico */}
-      <div className="md:col-span-5">
-        <div className="relative mx-auto w-full max-w-[16rem] md:ml-auto md:mr-0 md:max-w-sm">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-3 translate-y-3 rounded-md border-2 border-accent"
-          />
-          <img
-            src={profilePic}
-            alt={`Retrato de ${personalData.name}`}
-            width="291"
-            height="291"
-            className="relative aspect-square w-full rounded-md border border-line object-cover"
-          />
-        </div>
       </div>
     </div>
   </section>

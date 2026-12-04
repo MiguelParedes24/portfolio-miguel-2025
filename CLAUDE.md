@@ -108,46 +108,35 @@ requisito para el rediseño inicial.
 
 **Nombre:** MiguelDev
 
-**Concepto:** Modern Developer Identity — Hybrid Developer Portfolio.
+**Concepto:** Cyber Pixel — portfolio gamificado con personaje guía.
+La referencia canónica es `PROMPT_DISEÑO_MIGUELDEV.md` y los assets de
+`design/references/` (retrato, spritesheet, Quest Board, Inventory y tablero
+de diseño visual). No inventar otro estilo visual.
 
 La identidad visual debe combinar:
 
-- Minimalismo profesional.
-- Estética tecnológica.
-- Creatividad moderada.
-- Claridad visual.
-- Diseño contemporáneo.
-- Atención al detalle.
+- Pixel art y atmósfera cyberpunk controlada.
+- Interfaz moderna, clara y profesional.
+- Un personaje guía pixel-art inspirado en Miguel.
+- Paneles inspirados en UI de videojuegos, con comportamiento de sitio web.
 
-El portfolio debe destacarse sin parecer una plantilla genérica ni una
-demostración excesiva de efectos visuales.
+No debe sentirse infantil, saturada ni convertirse en un juego completo.
+No usar la foto personal como elemento principal.
 
 ### Paleta de colores
 
 | Nombre | Código | Aplicación |
 |---|---|---|
-| Graphite | `#17191C` | Fondo principal oscuro |
-| Dark Surface | `#282C31` | Superficies oscuras |
-| Warm White | `#F4F3EF` | Fondo principal claro |
-| Pure White | `#FFFFFF` | Superficies claras |
-| Electric Lime | `#A3E635` | Color de acento |
-| Steel Gray | `#73777F` | Elementos secundarios |
+| Night | `#0B1020` | Fondo oscuro |
+| Night Surface | `#121A33` | Superficies oscuras |
+| Dawn | `#F4F0FF` | Fondo claro (amanecer lavanda) |
+| Neon Cyan | `#22E5F0` | Acento principal |
+| Violet / Magenta | `#8B5CF6` / `#E879F9` | Profundidad y detalles |
+| Amber | `#F5B84B` | CTA principal y toques cálidos |
 
-El color Electric Lime será el elemento distintivo de MiguelDev.
-
-Utilizarlo principalmente en:
-
-- Botones principales.
-- Enlaces destacados.
-- Indicadores.
-- Elementos interactivos.
-- Pequeños detalles visuales.
-- Estados seleccionados.
-
-Evitar utilizar el verde lima en superficies demasiado grandes.
-
-Los colores secundarios y de texto deben ajustarse cuando sea necesario para
-cumplir los requisitos de contraste y accesibilidad.
+El cian es el elemento distintivo; el ámbar se reserva para la acción
+principal. Los colores de texto se derivan para cumplir contraste WCAG AA
+(por ejemplo, cian oscuro `#0E7490` como texto en modo claro).
 
 ### Tipografía
 
@@ -155,7 +144,8 @@ Utilizar:
 
 - **Space Grotesk:** títulos y encabezados.
 - **Inter:** párrafos y contenido general.
-- **JetBrains Mono:** etiquetas técnicas y detalles de interfaz.
+- **Pixelify Sans:** solo como acento en etiquetas y títulos pequeños, nunca en
+  bloques de lectura.
 
 Establecer una jerarquía tipográfica consistente.
 
@@ -209,7 +199,6 @@ Aplicar los siguientes principios:
 
 - Gradientes violetas genéricos.
 - Animaciones excesivas.
-- Efectos de partículas innecesarios.
 - Demasiadas tarjetas idénticas.
 - Diseños visualmente saturados.
 - Barras de progreso arbitrarias para medir habilidades.
@@ -251,30 +240,24 @@ móviles como en computadoras.
 
 ### 5.2 Hero
 
-**Diseño seleccionado: Split Layout.**
+**Diseño seleccionado: escena Cyber Pixel con personaje guía.**
 
 Distribución:
 
-- Izquierda: presentación profesional.
-- Derecha: fotografía o composición visual alternativa.
+- Izquierda: presentación profesional breve.
+- Derecha: escena pixel-art con el personaje guía y un globo de diálogo.
 
 Contenido principal:
 
 - Nombre: Miguel Alejandro Paredes.
-- Formación: Analista Programador Universitario.
-- Perfil: Desarrollador Web.
-- Descripción breve de mis capacidades y orientación profesional.
+- Rol: Analista Programador Universitario / Desarrollador Web.
+- Descripción breve.
 - Botón principal: Ver proyectos.
 - Botón secundario: Descargar CV.
 - Enlaces a GitHub y LinkedIn.
 
-El Hero debe permitir utilizar una fotografía personal, pero también debe
-funcionar correctamente sin ella.
-
-En caso de no utilizar fotografía, proponer una composición visual tecnológica,
-profesional y coherente con la marca.
-
-No utilizar ilustraciones genéricas que resten credibilidad.
+La fotografía personal no es el elemento principal. La escena y el personaje
+guía cumplen ese rol.
 
 ### 5.3 Sobre mí
 
@@ -739,7 +722,7 @@ El rediseño se considerará completo cuando:
 
 - MiguelDev tenga una identidad visual consistente.
 - Funcionen los temas claro y oscuro.
-- El Hero utilice una composición Split.
+- El Hero use la escena Cyber Pixel con personaje guía.
 - El sitio sea responsive.
 - Los proyectos se administren mediante datos centralizados.
 - El contenido represente conocimientos y proyectos reales.

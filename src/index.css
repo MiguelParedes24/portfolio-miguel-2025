@@ -1,46 +1,54 @@
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/pixelify-sans';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
-  Tokens de MiguelDev (formato "R G B").
-  Paleta de marca: Graphite #17191C, Dark Surface #282C31, Warm White #F4F3EF,
-  Pure White #FFFFFF, Electric Lime #A3E635, Steel Gray #73777F.
+  Tokens de MiguelDev — Cyber Pixel (formato "R G B").
+  Oscuro: Night #0B1020, Night Surface #121A33, Neon Cyan #22E5F0, Amber #F5B84B.
+  Claro: Dawn #F4F0FF (amanecer lavanda) con los mismos neones.
 
-  Steel Gray y el lime no alcanzan contraste AA como texto sobre los fondos
-  (medido: steel 4.05:1 en claro / 3.92:1 en oscuro; lime 1.36:1 sobre Warm White),
-  por eso existen --muted y --accent-text derivados para texto.
+  El cian de relleno no alcanza contraste como texto sobre el fondo claro, por eso
+  --accent-text es un cian oscuro en modo claro (>= 4.5:1). Verificado en la validación.
 */
 @layer base {
   :root {
-    --bg: 244 243 239;          /* Warm White */
-    --surface: 255 255 255;     /* Pure White */
-    --surface-2: 236 235 229;
-    --fg: 23 25 28;             /* Graphite */
-    --muted: 90 94 102;         /* texto secundario (6.5:1 sobre Pure White) */
-    --line: 217 216 210;
-    --steel: 115 119 127;       /* Steel Gray: solo bordes e íconos decorativos */
-    --accent: 163 230 53;       /* Electric Lime: relleno */
-    --accent-fg: 23 25 28;      /* texto sobre relleno lime (11.7:1) */
-    --accent-text: 63 98 18;    /* lime oscuro para texto/enlaces (7.1:1 sobre Pure White) */
+    --bg: 244 240 255;          /* Dawn */
+    --surface: 255 255 255;
+    --surface-2: 234 230 251;
+    --fg: 18 23 46;
+    --muted: 75 85 120;
+    --line: 211 204 238;
+    --steel: 120 128 160;       /* solo bordes e íconos decorativos */
+    --accent: 34 229 240;       /* Neon Cyan: relleno */
+    --accent-fg: 11 16 32;      /* texto sobre relleno cian/ámbar */
+    --accent-text: 14 107 133;  /* cian oscuro para texto/enlaces */
+    --amber: 245 184 75;        /* CTA principal */
+    --violet: 139 92 246;
+    --magenta: 232 121 249;
+    --night: 11 16 32;          /* fondo de paneles oscuros (escena, globo) */
     color-scheme: light;
   }
 
   .dark {
-    --bg: 23 25 28;             /* Graphite */
-    --surface: 40 44 49;        /* Dark Surface */
-    --surface-2: 32 35 39;
-    --fg: 244 243 239;          /* Warm White */
-    --muted: 161 165 172;       /* texto secundario (5.7:1 sobre Dark Surface) */
-    --line: 58 63 70;
-    --steel: 115 119 127;
-    --accent: 163 230 53;
-    --accent-fg: 23 25 28;
-    --accent-text: 163 230 53;  /* lime directo (9.3:1 sobre Dark Surface) */
+    --bg: 11 16 32;             /* Night */
+    --surface: 18 26 51;        /* Night Surface */
+    --surface-2: 14 21 41;
+    --fg: 232 238 255;
+    --muted: 163 175 208;
+    --line: 36 48 85;
+    --steel: 115 125 160;
+    --accent: 34 229 240;
+    --accent-fg: 11 16 32;
+    --accent-text: 34 229 240;
+    --amber: 245 184 75;
+    --violet: 139 92 246;
+    --magenta: 232 121 249;
+    --night: 11 16 32;
     color-scheme: dark;
   }
 
@@ -73,6 +81,17 @@
     body {
       transition: background-color 200ms ease, color 200ms ease;
     }
+  }
+}
+
+/* Panel estilo UI de videojuego: borde neón discreto y brillo suave solo en oscuro. */
+@layer components {
+  .panel {
+    @apply rounded-xl border border-accent-text/30 bg-surface;
+  }
+
+  .dark .panel {
+    box-shadow: 0 0 0 1px rgb(var(--accent) / 0.08), 0 0 28px -12px rgb(var(--accent) / 0.45);
   }
 }
 

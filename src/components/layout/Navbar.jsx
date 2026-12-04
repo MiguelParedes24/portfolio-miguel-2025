@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { CodeXml, Menu, X } from 'lucide-react';
 import { navLinks } from '../../data/navigation';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import ThemeToggle from './ThemeToggle';
@@ -28,7 +28,7 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#home" className="flex items-center gap-2.5 font-display text-xl font-bold">
-          <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-accent" />
+          <CodeXml size={22} aria-hidden="true" className="text-accent-text" />
           <span>
             Miguel<span className="text-accent-text">Dev</span>
           </span>
