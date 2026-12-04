@@ -1,14 +1,12 @@
 import { personalData } from '../../data/personalData';
 
-const Footer = () => {
-  return (
-    <footer className="py-8 text-center text-slate-500 dark:text-slate-400 text-sm border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-      <div className="max-w-7xl mx-auto px-4">
-        <p>© {new Date().getFullYear()} {personalData.name}.</p>
-        <p className="mt-2">Desarrollado con React, Vite & TailwindCSS.</p>
-      </div>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="border-t border-line px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto flex max-w-6xl flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} {personalData.name}</p>
+      <p className="font-mono text-xs">React · Vite · Tailwind CSS</p>
+    </div>
+  </footer>
+);
 
 export default Footer;

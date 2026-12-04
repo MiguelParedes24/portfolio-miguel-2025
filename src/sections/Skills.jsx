@@ -1,47 +1,44 @@
-import { Layout, Database, Terminal } from 'lucide-react';
-import { skills } from '../data/skills';
+import { skills, skillStatuses } from '../data/skills';
+import Section from '../components/common/Section';
+import Tag from '../components/common/Tag';
 
-const categoryIcons = {
-  frontend: Layout,
-  backend: Database,
-  tools: Terminal,
-};
+const Skills = () => (
+  <Section id="skills" eyebrow="Tecnologías" title="Stack y áreas de aprendizaje">
+    <p className="mt-4 max-w-2xl text-muted">
+      Agrupadas según cómo las usé, sin niveles de dominio: no todas tienen el mismo recorrido.
+    </p>
 
-const Skills = () => {
-  return (
-    <section id="skills" className="py-20 bg-slate-50 dark:bg-slate-800/50">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12 text-slate-900 dark:text-white">
-          Habilidades Técnicas
-        </h2>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {skills.map((skill) => {
-            const Icon = categoryIcons[skill.id];
-            return (
-            <div key={skill.id} className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-indigo-500/30 transition-colors">
-              <div className="flex items-center gap-3 mb-6 text-indigo-600 dark:text-indigo-400">
-                <Icon size={28} />
-                <h3 className="font-bold text-xl">{skill.category}</h3>
-              </div>
-              
-              <div className="flex flex-wrap gap-2">
-                {skill.items.map((item) => (
-                  <span 
-                    key={item} 
-                    className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-lg border border-transparent hover:border-indigo-200 dark:hover:border-indigo-900 transition-colors"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
+    <div className="mt-10 grid gap-6 md:grid-cols-2">
+      {skills.map((group) => (
+        <article key={group.id} className="rounded-md border border-line bg-surface p-6">
+          <h3 className="text-xl font-bold">{group.category}</h3>
+
+          <div className="mt-5 space-y-5">
+            {skillStatuses.map((status) => {
+              const items = group.items.filter((item) => item.status === status.id);
+              if (items.length === 0) return null;
+              return (
+                <div key={status.id}>
+                  <h4 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
+                    {status.label}
+                  </h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {items.map((item) => (
+                      <li key={item.name}>
+                        <Tag variant={status.id === 'learning' ? 'accent' : 'default'}>
+                          {item.name}
+                        </Tag>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+);
 
 export default Skills;

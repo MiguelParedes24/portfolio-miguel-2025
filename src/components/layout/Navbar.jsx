@@ -31,8 +31,8 @@ const Navbar = () => {
         </a>
 
         {/* Escritorio */}
-        <div className="hidden items-center gap-8 md:flex">
-          <ul className="flex items-center gap-8">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
+          <ul className="flex items-center gap-5 lg:gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a

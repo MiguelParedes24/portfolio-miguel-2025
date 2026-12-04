@@ -23,7 +23,7 @@ const Hero = () => (
 
         <p className="mt-4 font-mono text-sm text-muted sm:text-base">
           {personalData.title}
-          <span aria-hidden="true" className="mx-2 text-steel">/</span>
+          <span aria-hidden="true" className="mx-2">/</span>
           {personalData.subtitle}
         </p>
 
