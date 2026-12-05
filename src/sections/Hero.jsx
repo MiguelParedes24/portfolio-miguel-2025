@@ -51,7 +51,7 @@ const Hero = () => (
       </p>
     </div>
 
-    <div className="relative mx-auto -mt-2 w-full max-w-6xl px-4 pb-16 pt-4 max-sm:pr-12 sm:px-6 md:mt-0 md:pt-0 md:pb-0 lg:px-8">
+    <div className="relative mx-auto -mt-2 w-full max-w-6xl px-4 pb-16 pt-4 max-sm:pr-14 sm:px-6 md:mt-0 md:pt-0 md:pb-0 lg:px-8">
       {/* Presentación */}
       <div className="md:max-w-[28rem] lg:max-w-[32rem]">
         <p className="inline-flex items-center gap-2 rounded-md border border-accent-text/40 px-3 py-1.5 font-pixel text-sm text-accent-text">

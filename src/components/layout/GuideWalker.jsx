@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import GuideBubble from '../common/GuideBubble';
-import walkStrip from '../../assets/images/guide/caminar.webp';
-import idlePose from '../../assets/images/guide/idle.webp';
+import rappelStrip from '../../assets/images/guide/bajar.webp';
 import celebratePose from '../../assets/images/guide/celebrar.webp';
 
-// Personaje guía que baja por un carril vertical a la derecha, pegado a la "pared",
-// al ritmo del scroll. Los rombos del carril son enlaces a cada sección. El personaje
+// Personaje guía que baja rapelando por un carril vertical a la derecha, al ritmo del
+// scroll (spritesheet de 8 frames de descenso). Los rombos del carril son enlaces a cada sección. El personaje
 // es decorativo (aria-hidden); el estado de React solo cambia al cambiar de fotograma,
 // de pose o de globo: el avance usa una variable CSS.
 const checkpoints = [
@@ -23,7 +22,6 @@ const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const GuideWalker = () => {
   const railRef = useRef(null);
   const [frame, setFrame] = useState(0);
-  const [moving, setMoving] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const [message, setMessage] = useState(null);
   const [ticks, setTicks] = useState([]);
@@ -36,7 +34,6 @@ const GuideWalker = () => {
     let lastY = window.scrollY;
     let currentId = null;
     let raf = 0;
-    let stopTimer = 0;
     let bubbleTimer = 0;
 
     const show = (text) => {
@@ -78,9 +75,6 @@ const GuideWalker = () => {
 
       if (!reduced && y !== lastY) {
         setFrame(Math.floor(y / PX_PER_FRAME) % FRAMES);
-        setMoving(true);
-        window.clearTimeout(stopTimer);
-        stopTimer = window.setTimeout(() => setMoving(false), 160);
       }
       lastY = y;
     };
@@ -103,7 +97,6 @@ const GuideWalker = () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.cancelAnimationFrame(raf);
-      window.clearTimeout(stopTimer);
       window.clearTimeout(bubbleTimer);
       window.clearTimeout(settle);
     };
@@ -118,8 +111,8 @@ const GuideWalker = () => {
     <nav
       ref={railRef}
       aria-label="Recorrido por secciones"
-      style={{ '--p': 0, '--sw': '1.7rem', '--sh': '3.1rem' }}
-      className="pointer-events-none fixed bottom-6 right-1 top-20 z-40 w-10 sm:right-3 sm:w-14 sm:[--sh:5.4rem] sm:[--sw:2.98rem]"
+      style={{ '--p': 0, '--sw': '2.92rem', '--sh': '4.8rem' }}
+      className="pointer-events-none fixed bottom-6 right-1 top-20 z-40 w-12 sm:right-3 sm:w-20 sm:[--sh:6.2rem] sm:[--sw:3.77rem]"
     >
       <div aria-hidden="true" className="absolute inset-y-0 right-1.5 w-0.5 bg-accent-text/25" />
 
@@ -176,20 +169,20 @@ const GuideWalker = () => {
           </GuideBubble>
         )}
         <div className="relative h-full w-full">
-          {moving ? (
+          {atEnd ? (
+            <img
+              src={celebratePose}
+              alt=""
+              className="absolute bottom-0 left-1/2 h-[85%] w-auto max-w-none -translate-x-1/2"
+            />
+          ) : (
             <div
               className="h-full w-full bg-no-repeat"
               style={{
-                backgroundImage: `url(${walkStrip})`,
+                backgroundImage: `url(${rappelStrip})`,
                 backgroundSize: `${FRAMES * 100}% 100%`,
                 backgroundPosition: `${(frame / (FRAMES - 1)) * 100}% 0`,
               }}
-            />
-          ) : (
-            <img
-              src={atEnd ? celebratePose : idlePose}
-              alt=""
-              className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2"
             />
           )}
         </div>
