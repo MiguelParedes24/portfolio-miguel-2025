@@ -24,6 +24,14 @@ const ProjectLinks = ({ project }) => {
       {project.demo && project.demoNote && (
         <p className="mt-3 text-sm text-muted">{project.demoNote}</p>
       )}
+      {project.demo && project.demoAccess && (
+        <p className="mt-2 text-sm text-muted">
+          {project.demoAccess.label}:{' '}
+          <code className="select-all rounded bg-surface-2 px-1.5 py-0.5 text-fg">{project.demoAccess.user}</code>
+          {' · Contraseña: '}
+          <code className="select-all rounded bg-surface-2 px-1.5 py-0.5 text-fg">{project.demoAccess.pass}</code>
+        </p>
+      )}
     </div>
   );
 };

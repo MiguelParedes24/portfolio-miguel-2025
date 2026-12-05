@@ -2,6 +2,7 @@ import { CalendarDays, Check, CodeXml, GraduationCap, User, Users } from 'lucide
 import { projectStatuses } from '../../data/projects';
 import Tag from '../common/Tag';
 import ProjectLinks from './ProjectLinks';
+import ScreenshotGallery from './ScreenshotGallery';
 
 const statusStyles = {
   completed: { icon: Check, className: 'border-accent-text/60 bg-accent/10', iconClass: 'text-accent-text' },
@@ -31,11 +32,11 @@ const DetailTitle = ({ children }) => (
   <p className="font-pixel text-sm text-accent-text">{children}</p>
 );
 
-// Misión del Tablero: icono, nombre, estado, resumen y portada conceptual.
-// El detalle largo (problema y alcance) queda en un <details> nativo, sin JS.
+// Misión del Tablero: icono, nombre, estado, resumen y portada ilustrada.
+// El detalle (problema, alcance y capturas) queda en un <details> nativo.
 const QuestCard = ({ project }) => {
   const status = project.status ? statusStyles[project.status] : null;
-  const hasDetails = project.problem || project.features;
+  const hasDetails = project.problem || project.features || project.screenshots?.length;
 
   return (
     <article className="panel h-full overflow-hidden transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5 md:grid md:grid-cols-[1fr_minmax(0,15rem)] lg:grid-cols-[1fr_minmax(0,22rem)]">
@@ -110,6 +111,7 @@ const QuestCard = ({ project }) => {
                     <p className="mt-1">{project.problem}</p>
                   </div>
                 )}
+                <ScreenshotGallery project={project} />
                 {project.features && (
                   <div>
                     <DetailTitle>{project.featuresLabel ?? 'Funcionalidades'}</DetailTitle>

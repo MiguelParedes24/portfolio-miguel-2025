@@ -37,6 +37,7 @@ export const skills = [
       { name: "Node.js", status: "learning" },
       { name: "NestJS", status: "learning" },
       { name: "Java", status: "knowledge" },
+      { name: "Python", status: "knowledge", note: "Nivel básico, del curso de Fundamentos de Inteligencia Artificial." },
     ],
   },
   {

@@ -8,7 +8,6 @@ const Projects = () => (
       La mayoría son sistemas de gestión pensados para ayudar a un cliente a organizar su trabajo.
       Cada proyecto indica si está terminado, en desarrollo o en planificación.
     </p>
-    <p className="mt-2 text-sm text-muted">Las ilustraciones son conceptuales, no capturas de los proyectos.</p>
 
     <ProjectsCarousel projects={projects} />
   </Section>

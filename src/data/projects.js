@@ -13,10 +13,11 @@ import supportdeskCover from '../assets/images/projects/supportdesk-ai-cover.web
 //
 // Campos:
 //   id, name, kind ('featured' | 'secondary'), type, status?, summary   → obligatorios
-//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, icon?, cover?, image?  → opcionales
+//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, demoAccess?, icon?, cover?, screenshots?  → opcionales
 // Los campos opcionales solo se muestran si existen: no se completan con suposiciones.
-// `icon` y `cover` son ilustraciones conceptuales (no capturas) del Tablero de Misiones.
-// `image` espera una captura real (import desde src/assets/images/projects/).
+// `icon` y `cover` son ilustraciones del Tablero de Misiones (no capturas).
+// `screenshots` es una lista de capturas reales: [{ src, alt }] (import desde src/assets/images/projects/).
+// Sin capturas, la galería no se muestra. `demoAccess` ({ label, user, pass }) es solo para cuentas de demostración.
 
 export const projectStatuses = {
   "in-development": "En desarrollo",
@@ -38,6 +39,7 @@ export const projects = [
     repo: "https://github.com/MiguelParedes24/CaesarTalk",
     demo: "https://caesartalk-demo.onrender.com",
     demoNote: "El servidor gratuito puede tardar unos 40 segundos en responder la primera vez.",
+    demoAccess: { label: "Usuario de prueba", user: "usuario_demo", pass: "Demo1234" },
   },
   {
     id: "busify",

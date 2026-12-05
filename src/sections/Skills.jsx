@@ -64,7 +64,7 @@ const InspectPanel = ({ item }) => {
         {item.name}
         <span className="font-pixel text-sm font-normal text-muted">{style.text}</span>
       </p>
-      <p className="mt-2 text-muted">{statusNotes[item.status]}</p>
+      <p className="mt-2 text-muted">{item.note ?? statusNotes[item.status]}</p>
       {built.length > 0 && (
         <p className="mt-2">
           <span className="font-pixel text-sm text-accent-text">Aparece en</span>{' '}
