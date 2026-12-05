@@ -99,7 +99,7 @@ const QuestCard = ({ project }) => {
 
           {hasDetails && (
             <details className="group mt-4">
-              <summary className="inline-flex cursor-pointer items-center gap-2 rounded font-pixel text-sm text-accent-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
+              <summary className="inline-flex min-h-[2.75rem] cursor-pointer items-center gap-2 rounded font-pixel text-sm text-accent-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
                 <span className="group-open:hidden">Ver detalles</span>
                 <span className="hidden group-open:inline">Ocultar detalles</span>
               </summary>
