@@ -47,6 +47,7 @@ export const projects = [
     demo: "https://caesartalk-demo.onrender.com",
     demoNote: "El servidor gratuito puede tardar unos 40 segundos en responder la primera vez.",
     demoAccess: { label: "Usuario de prueba", user: "usuario_demo", pass: "Demo1234" },
+    learned: "A desenvolverme con Laravel, ya que lo desarrollé de forma individual.",
   },
   {
     id: "busify",
@@ -77,6 +78,8 @@ export const projects = [
     featuresLabel: "Alcance (en desarrollo)",
     features: ["Métricas de ventas", "Mesas", "Menús", "Pedidos", "Inventario", "Vistas según el rol del usuario"],
     role: "Proyecto personal.",
+    learned:
+      "A manejarme en el entorno de Visual Studio para trabajar con .NET, aprendiendo la herramienta a medida que avanzaba. El proyecto retoma una idea que tuve en la universidad.",
     stack: ["Angular", "TypeScript", "C# (.NET Core)", "SCSS", "SQL Server"],
   },
   {

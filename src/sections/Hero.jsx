@@ -43,7 +43,7 @@ const Hero = () => (
           style={{ transform: 'translate(calc(var(--mx) * 6px), calc(var(--my) * 4px))' }}
           className="absolute left-[24%] top-[30%] w-[44%] transition-transform duration-300 ease-out"
         >
-          ¡Hola! Acá podés ver mis proyectos.
+          ¡Bienvenido/a!
         </GuideBubble>
       </div>
     </div>
