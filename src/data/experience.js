@@ -9,12 +9,28 @@ export const experience = [
     type: "Curso",
   },
   {
+    id: "guayerd-ia",
+    role: "Fundamentos de Inteligencia Artificial",
+    place: "Guayerd, en colaboración con IBM SkillsBuild",
+    period: "08/2025 - 01/2026",
+    desc: "Curso finalizado, con certificación.",
+    type: "Curso",
+  },
+  {
     id: "unpsjb-apu",
     role: "Analista Programador Universitario",
     place: "Universidad Nacional de la Patagonia San Juan Bosco (UNPSJB)",
     period: "03/2015 - 02/2025",
     desc: "Último examen aprobado el 27/02/2025. Título recibido en septiembre de 2025.",
     type: "Formación",
+  },
+  {
+    id: "pescar-fullstack",
+    role: "Desarrollo web Full Stack",
+    place: "Fundación Pescar y Pan American Energy",
+    period: "09/2021 - 03/2022",
+    desc: "Curso finalizado, con certificación.",
+    type: "Curso",
   },
   {
     id: "sube-teg",
