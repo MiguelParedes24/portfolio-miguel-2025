@@ -28,6 +28,7 @@ const GuideWalker = () => {
   const [message, setMessage] = useState(null);
   const [ticks, setTicks] = useState([]);
   const [passed, setPassed] = useState(0);
+  const [labelOpen, setLabelOpen] = useState(false);
 
   useEffect(() => {
     const reduced = window.matchMedia(reducedMotionQuery).matches;
@@ -122,7 +123,13 @@ const GuideWalker = () => {
     >
       <div aria-hidden="true" className="absolute inset-y-0 right-1.5 w-0.5 bg-accent-text/25" />
 
-      <ul>
+      {/* Mientras se ve el nombre de un rombo, el globo del personaje se oculta para no superponerse. */}
+      <ul
+        onPointerOver={() => setLabelOpen(true)}
+        onPointerOut={() => setLabelOpen(false)}
+        onFocus={() => setLabelOpen(true)}
+        onBlur={() => setLabelOpen(false)}
+      >
         {ticks.map((tick, index) => {
           const { id, label } = checkpoints[index];
           return (
@@ -160,7 +167,7 @@ const GuideWalker = () => {
         style={{ top: 'calc(var(--p) * (100% - var(--sh)))', width: 'var(--sw)', height: 'var(--sh)' }}
         className="pointer-events-auto absolute right-3 cursor-pointer"
       >
-        {message && (
+        {message && !labelOpen && (
           <GuideBubble
             className="absolute right-full top-1/2 mr-3 w-max max-w-[10rem] -translate-y-1/2"
             tailClassName="hidden"
