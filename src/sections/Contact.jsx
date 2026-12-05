@@ -41,7 +41,10 @@ const Contact = () => (
                 <span className="block font-pixel text-sm text-accent-text">
                   {link.label}
                 </span>
-                <span className="block text-sm font-medium [overflow-wrap:anywhere] sm:text-base">{link.value}</span>
+                <span className="block text-sm font-medium [overflow-wrap:anywhere] sm:text-base">
+                  {/* Salto permitido después de la @ para que el correo no se corte a mitad de palabra */}
+                  {link.value.replace('@', '@​')}
+                </span>
               </span>
               <ArrowUpRight
                 size={18}
