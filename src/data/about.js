@@ -10,7 +10,7 @@ export const aboutTabs = [
     id: "proyectos",
     label: "Proyectos",
     comment: "Esto es lo que construí.",
-    text: "Mis proyectos comenzaron durante la carrera. Desarrollé CaesarTalk, una aplicación de mensajería con cifrado César hecha con Laravel, y participé en Busify, un sistema de transporte escolar creado en equipo por cinco integrantes con metodología Agile, donde me encargué de las rutas del sistema. Hoy trabajo en Resto Aurelion, un sistema de gestión para restaurantes con Angular y .NET que sigue en desarrollo.",
+    text: "Mis proyectos comenzaron durante la carrera. Desarrollé CaesarTalk, una aplicación de mensajería con cifrado César hecha con Laravel, y participé en Busify, un sistema de transporte escolar creado en equipo por cinco integrantes con metodología Agile, donde trabajé en el enrutado del sistema. Hoy trabajo en Resto Aurelion, un sistema de gestión para restaurantes con Angular y .NET que sigue en desarrollo.",
   },
   {
     id: "aprendiendo",
