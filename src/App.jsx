@@ -1,5 +1,6 @@
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import GuideWalker from "./components/layout/GuideWalker";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Skills from "./sections/Skills";
@@ -27,6 +28,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <GuideWalker />
     </div>
   )
 }
