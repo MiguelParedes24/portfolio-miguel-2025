@@ -41,7 +41,7 @@ const Hero = () => (
         />
         <GuideBubble
           style={{ transform: 'translate(calc(var(--mx) * 6px), calc(var(--my) * 4px))' }}
-          className="absolute left-[24%] top-[30%] w-[44%] transition-transform duration-300 ease-out"
+          className="absolute left-[27%] top-[34%] w-max px-2 py-1 text-[0.7rem] transition-transform duration-300 ease-out sm:text-xs"
         >
           ¡Bienvenido/a!
         </GuideBubble>

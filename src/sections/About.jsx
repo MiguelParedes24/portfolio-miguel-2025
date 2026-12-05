@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { aboutTabs, aboutFacts } from '../data/about';
 import { guideSay } from '../hooks/guideSay';
 import portrait from '../assets/images/profile/retrato-pixel.webp';
-import photo from '../assets/images/profile/foto-perfil.jpeg';
 import Section from '../components/common/Section';
 
 const About = () => {
@@ -76,20 +75,6 @@ const About = () => {
             ))}
           </div>
 
-          <figure className="mt-4 flex items-center gap-4">
-            <img
-              src={photo}
-              alt="Foto de Miguel Paredes"
-              width="291"
-              height="291"
-              loading="lazy"
-              className="h-24 w-24 rounded-lg border-2 border-line object-cover"
-            />
-            <figcaption className="font-display text-lg font-medium">
-              Miguel Paredes
-              <span className="block font-pixel text-sm font-normal text-accent-text">Argentina</span>
-            </figcaption>
-          </figure>
         </div>
 
         <div className="self-start md:col-span-5">
