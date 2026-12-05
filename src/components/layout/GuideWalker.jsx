@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import GuideBubble from '../common/GuideBubble';
 import rappelStrip from '../../assets/images/guide/bajar.webp';
 import celebratePose from '../../assets/images/guide/celebrar.webp';
@@ -27,7 +27,19 @@ const GuideWalker = () => {
   const [message, setMessage] = useState(null);
   const [ticks, setTicks] = useState([]);
   const [passed, setPassed] = useState(0);
-  const [labelOpen, setLabelOpen] = useState(false);
+  const [title, setTitle] = useState(null);
+  const pendingRef = useRef(null);
+  const activeRef = useRef(null);
+  const titleTimerRef = useRef(0);
+
+  // Título de la sección elegida con un rombo: aparece bajo los pies al llegar a ella.
+  const showTitle = useCallback((id) => {
+    const target = checkpoints.find((checkpoint) => checkpoint.id === id);
+    if (!target) return;
+    setTitle(target.label);
+    window.clearTimeout(titleTimerRef.current);
+    titleTimerRef.current = window.setTimeout(() => setTitle(null), 2600);
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia(reducedMotionQuery).matches;
@@ -70,6 +82,11 @@ const GuideWalker = () => {
       });
       setPassed(activeIndex + 1);
       const nextId = activeIndex >= 0 ? checkpoints[activeIndex].id : null;
+      activeRef.current = nextId;
+      if (nextId && nextId === pendingRef.current) {
+        pendingRef.current = null;
+        showTitle(nextId);
+      }
       if (nextId !== currentId) {
         currentId = nextId;
         if (nextId) show(checkpoints[activeIndex].message);
@@ -101,8 +118,18 @@ const GuideWalker = () => {
       window.cancelAnimationFrame(raf);
       window.clearTimeout(bubbleTimer);
       window.clearTimeout(settle);
+      window.clearTimeout(titleTimerRef.current);
     };
-  }, []);
+  }, [showTitle]);
+
+  const chooseSection = (id) => {
+    if (activeRef.current === id) {
+      showTitle(id);
+      return;
+    }
+    pendingRef.current = id;
+    setTitle(null);
+  };
 
   const greet = () => {
     setMessage('¡Hola! Tocá un rombo para saltar de sección.');
@@ -118,13 +145,7 @@ const GuideWalker = () => {
     >
       <div aria-hidden="true" className="absolute inset-y-0 right-1.5 w-0.5 bg-accent-text/25" />
 
-      {/* Mientras se ve el nombre de un rombo, el globo del personaje se oculta para no superponerse. */}
-      <ul
-        onPointerOver={() => setLabelOpen(true)}
-        onPointerOut={() => setLabelOpen(false)}
-        onFocus={() => setLabelOpen(true)}
-        onBlur={() => setLabelOpen(false)}
-      >
+      <ul>
         {ticks.map((tick, index) => {
           const { id, label } = checkpoints[index];
           return (
@@ -136,6 +157,8 @@ const GuideWalker = () => {
               <a
                 href={`#${id}`}
                 aria-label={`Ir a ${label}`}
+                title={label}
+                onClick={() => chooseSection(id)}
                 className="group pointer-events-auto relative flex h-6 w-6 items-center justify-center rounded focus-visible:outline-2"
               >
                 <span
@@ -144,12 +167,6 @@ const GuideWalker = () => {
                     index < passed ? 'bg-accent' : 'bg-line'
                   }`}
                 />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-full mr-2 hidden whitespace-nowrap rounded border border-accent bg-night px-2 py-0.5 font-pixel text-xs text-[rgb(232_238_255)] group-hover:block group-focus-visible:block"
-                >
-                  {label}
-                </span>
               </a>
             </li>
           );
@@ -162,13 +179,22 @@ const GuideWalker = () => {
         style={{ top: 'calc(var(--p) * (100% - var(--sh)))', width: 'var(--sw)', height: 'var(--sh)' }}
         className="pointer-events-auto absolute right-3 cursor-pointer"
       >
-        {message && !labelOpen && (
+        {message && (
           <GuideBubble
-            className={`absolute right-0 w-max max-w-[10rem] ${nearEnd ? 'bottom-full mb-2' : 'top-full mt-2'}`}
+            className="absolute right-full top-1/2 mr-3 w-max max-w-[10rem] -translate-y-1/2"
             tailClassName="hidden"
           >
             {message}
           </GuideBubble>
+        )}
+        {title && (
+          <p
+            className={`absolute right-0 whitespace-nowrap rounded border-2 border-accent bg-night px-2 py-0.5 font-pixel text-xs text-[rgb(232_238_255)] sm:text-sm ${
+              nearEnd ? 'bottom-full mb-2' : 'top-full mt-2'
+            }`}
+          >
+            {title}
+          </p>
         )}
         <div className="relative h-full w-full">
           {atEnd ? (
