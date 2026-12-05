@@ -10,9 +10,22 @@ Sitio publicado: https://portfolio-miguel-2025.vercel.app
 - React 19 + Vite (SWC)
 - Tailwind CSS 3
 - Lucide React (íconos)
-- Tipografías autoalojadas con Fontsource: Space Grotesk, Inter y JetBrains Mono
+- Tipografías autoalojadas con Fontsource: Space Grotesk, Inter y Pixelify Sans (solo como acento)
 
 Sin backend, base de datos ni CMS: es una página estática de una sola vista.
+
+## Concepto: Cyber Pixel
+
+Portfolio gamificado con un personaje guía pixel-art. La referencia de diseño es
+`PROMPT_DISEÑO_MIGUELDEV.md` y los assets de `design/references/`.
+
+- **Hero:** escena pixel con globo de diálogo y parallax sutil con el mouse.
+- **Personaje guía:** baja por un carril vertical al ritmo del scroll; los rombos saltan a cada
+  sección y comenta con viñetas cortas (`src/hooks/guideSay.js`).
+- **Sobre mí:** pestañas accesibles (Formación, Proyectos, Aprendiendo, Antes de programar).
+- **Inventario (Tecnologías):** casilleros por estado, sin niveles de dominio. Al tocar uno se ve
+  en qué proyectos aparece, calculado desde `src/data/projects.js`.
+- **Tablero de misiones (Proyectos):** carrusel con scroll-snap, tarjeta central grande y teclado.
 
 ## Scripts
 
@@ -28,14 +41,14 @@ npm run lint      # ESLint
 
 ```text
 src/
-├── assets/images/profile/   foto de perfil
+├── assets/images/           hero, guide (spritesheets), profile, projects
 ├── components/
 │   ├── common/              Button, Tag, Section, SectionHeading, Reveal
-│   ├── layout/              Navbar, Footer, ThemeToggle
+│   ├── layout/              Navbar, Footer, ThemeToggle, GuideWalker
 │   └── projects/            tarjetas y enlaces de proyectos
 ├── sections/                Hero, About, Skills, Projects, Experience, Contact
 ├── data/                    contenido: personalData, about, skills, projects, experience, navigation
-├── hooks/                   useTheme, useActiveSection
+├── hooks/                   useTheme, useActiveSection, guideSay
 ├── App.jsx
 ├── main.jsx
 └── index.css                tokens de diseño (variables CSS) y estilos base
@@ -62,15 +75,15 @@ Modo claro y oscuro con selector manual. La preferencia se guarda en `localStora
 (`theme`); si el usuario nunca eligió, se usa la del sistema. Los colores son variables CSS
 definidas en `src/index.css` y expuestas como tokens en `tailwind.config.js`.
 
-Paleta: Graphite `#17191C`, Dark Surface `#282C31`, Warm White `#F4F3EF`, Pure White `#FFFFFF`,
-Electric Lime `#A3E635` y Steel Gray `#73777F`. El lime y el Steel Gray no alcanzan contraste
-AA como texto, por eso existen los tokens derivados `accent-text` y `muted`.
+Paleta: Night `#0B1020`, Night Surface `#121A33`, Dawn `#F4F0FF`, Neon Cyan `#22E5F0`,
+Violet `#8B5CF6` y Amber `#F5B84B`. El cian y el ámbar no alcanzan contraste AA como texto sobre
+claro, por eso existen los tokens derivados `accent-text` y `muted`.
 
 ## Accesibilidad y movimiento
 
 HTML semántico, enlace para saltar al contenido, navegación por teclado con foco visible y
-sección activa marcada con `aria-current`. Las animaciones son sutiles y se desactivan con
-`prefers-reduced-motion: reduce`.
+sección activa marcada con `aria-current`. Las animaciones son sutiles y se reducen con
+`prefers-reduced-motion: reduce` (el personaje queda quieto y el carrusel sin escala).
 
 ## Despliegue
 
