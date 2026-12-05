@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import GuideBubble from '../common/GuideBubble';
+import { GUIDE_SAY_EVENT } from '../../hooks/guideSay';
 import rappelStrip from '../../assets/images/guide/bajar.webp';
 import celebratePose from '../../assets/images/guide/celebrar.webp';
 
@@ -106,15 +107,19 @@ const GuideWalker = () => {
       onScroll();
     };
 
+    const onSay = (event) => show(event.detail);
+
     measureTicks();
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
+    window.addEventListener(GUIDE_SAY_EVENT, onSay);
     const settle = window.setTimeout(measureTicks, 800);
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener(GUIDE_SAY_EVENT, onSay);
       window.cancelAnimationFrame(raf);
       window.clearTimeout(bubbleTimer);
       window.clearTimeout(settle);
