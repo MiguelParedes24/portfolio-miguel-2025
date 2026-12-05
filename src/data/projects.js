@@ -1,9 +1,21 @@
+import caesartalkIcon from '../assets/images/projects/caesartalk-icon.webp';
+import caesartalkCover from '../assets/images/projects/caesartalk-cover.webp';
+import busifyIcon from '../assets/images/projects/busify-icon.webp';
+import busifyCover from '../assets/images/projects/busify-cover.webp';
+import restoAurelionIcon from '../assets/images/projects/resto-aurelion-icon.webp';
+import restoAurelionCover from '../assets/images/projects/resto-aurelion-cover.webp';
+import stockwiseIcon from '../assets/images/projects/stockwise-icon.webp';
+import stockwiseCover from '../assets/images/projects/stockwise-cover.webp';
+import supportdeskIcon from '../assets/images/projects/supportdesk-ai-icon.webp';
+import supportdeskCover from '../assets/images/projects/supportdesk-ai-cover.webp';
+
 // Para agregar un proyecto alcanza con sumar un objeto a este arreglo.
 //
 // Campos:
 //   id, name, kind ('featured' | 'secondary'), type, status?, summary   → obligatorios
-//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, image?  → opcionales
+//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, icon?, cover?, image?  → opcionales
 // Los campos opcionales solo se muestran si existen: no se completan con suposiciones.
+// `icon` y `cover` son ilustraciones conceptuales (no capturas) del Tablero de Misiones.
 // `image` espera una captura real (import desde src/assets/images/projects/).
 
 export const projectStatuses = {
@@ -15,6 +27,8 @@ export const projectStatuses = {
 export const projects = [
   {
     id: "caesartalk",
+    icon: caesartalkIcon,
+    cover: caesartalkCover,
     name: "CaesarTalk",
     kind: "featured",
     type: "Proyecto académico",
@@ -27,6 +41,8 @@ export const projects = [
   },
   {
     id: "busify",
+    icon: busifyIcon,
+    cover: busifyCover,
     name: "Busify",
     kind: "featured",
     type: "Proyecto académico en equipo",
@@ -39,6 +55,8 @@ export const projects = [
   },
   {
     id: "resto-aurelion",
+    icon: restoAurelionIcon,
+    cover: restoAurelionCover,
     name: "Resto Aurelion",
     kind: "featured",
     type: "Proyecto personal",
@@ -52,6 +70,8 @@ export const projects = [
   },
   {
     id: "stockwise",
+    icon: stockwiseIcon,
+    cover: stockwiseCover,
     name: "Stockwise",
     kind: "secondary",
     type: "Proyecto personal",
@@ -76,6 +96,8 @@ export const projects = [
   },
   {
     id: "supportdesk-ai",
+    icon: supportdeskIcon,
+    cover: supportdeskCover,
     name: "SupportDesk AI",
     kind: "secondary",
     type: "Proyecto personal",

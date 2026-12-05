@@ -137,3 +137,20 @@
     mask-composite: intersect;
   }
 }
+
+/* Portada de misión: se funde con el panel (arriba en móvil, a la izquierda en escritorio). */
+.cover-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .cover-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 45%),
+      linear-gradient(to bottom, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
