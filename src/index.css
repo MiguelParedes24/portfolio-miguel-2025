@@ -154,3 +154,12 @@
     mask-composite: intersect;
   }
 }
+
+/* Oculta la barra de scroll de contenedores con scroll-snap (el carrusel tiene botones). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

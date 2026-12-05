@@ -1,6 +1,6 @@
 import { projects } from '../data/projects';
 import Section from '../components/common/Section';
-import QuestCard from '../components/projects/QuestCard';
+import ProjectsCarousel from '../components/projects/ProjectsCarousel';
 
 const Projects = () => (
   <Section id="projects" eyebrow="Tablero de misiones" title="Proyectos">
@@ -10,11 +10,7 @@ const Projects = () => (
     </p>
     <p className="mt-2 text-sm text-muted">Las ilustraciones son conceptuales, no capturas de los proyectos.</p>
 
-    <div className="mt-10 space-y-5">
-      {projects.map((project) => (
-        <QuestCard key={project.id} project={project} />
-      ))}
-    </div>
+    <ProjectsCarousel projects={projects} />
   </Section>
 );
 

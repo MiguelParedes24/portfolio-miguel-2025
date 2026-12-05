@@ -38,7 +38,7 @@ const QuestCard = ({ project }) => {
   const hasDetails = project.problem || project.features;
 
   return (
-    <article className="panel overflow-hidden transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5 md:grid md:grid-cols-[1fr_minmax(0,18rem)] lg:grid-cols-[1fr_minmax(0,26rem)]">
+    <article className="panel h-full overflow-hidden transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5 md:grid md:grid-cols-[1fr_minmax(0,18rem)] lg:grid-cols-[1fr_minmax(0,26rem)]">
       {project.cover && (
         <img
           src={project.cover}
