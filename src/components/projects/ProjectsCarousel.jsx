@@ -3,8 +3,9 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import QuestCard from './QuestCard';
 
 // Carrusel de misiones con scroll-snap nativo: el swipe en el celular y la rueda funcionan
-// sin JS. Los botones, los chips y las flechas del teclado mueven el scroll; el índice
-// actual se deduce de la posición del scroll.
+// sin JS. La tarjeta central se ve grande y las vecinas más chicas y apagadas (escala y
+// opacidad según la distancia al centro, sin re-render). Los botones, los chips y las
+// flechas del teclado mueven el scroll; el índice actual se deduce de la posición.
 const iconButton =
   'inline-flex h-10 w-10 items-center justify-center rounded-md border border-accent-text/60 text-accent-text transition-colors duration-200 hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
 
@@ -17,29 +18,39 @@ const ProjectsCarousel = ({ projects }) => {
     const slide = track?.children[next];
     if (!slide) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({ left: slide.offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+    track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
   }, []);
 
   useEffect(() => {
     const track = trackRef.current;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
     const update = () => {
       raf = 0;
-      const slides = [...track.children];
+      const center = track.scrollLeft + track.clientWidth / 2;
       let closest = 0;
-      slides.forEach((slide, i) => {
-        if (Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[closest].offsetLeft - track.scrollLeft)) {
+      let closestDistance = Infinity;
+      [...track.children].forEach((slide, i) => {
+        const distance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+        if (distance < closestDistance) {
+          closestDistance = distance;
           closest = i;
         }
+        const t = Math.min(1, distance / slide.offsetWidth);
+        slide.style.opacity = (1 - 0.55 * t).toFixed(3);
+        slide.style.transform = reduced ? '' : `scale(${(1 - 0.1 * t).toFixed(3)})`;
       });
       setIndex(closest);
     };
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
     };
+    update();
     track.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
       track.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -61,11 +72,11 @@ const ProjectsCarousel = ({ projects }) => {
       aria-roledescription="carrusel"
       aria-label="Proyectos"
       onKeyDown={onKeyDown}
-      className="mt-7"
+      className="mt-4"
     >
       <div
         ref={trackRef}
-        className="no-scrollbar relative flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overscroll-x-contain py-3"
+        className="no-scrollbar relative flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain px-[9%] py-6 md:px-[14%]"
       >
         {projects.map((project, i) => (
           <div
@@ -73,7 +84,13 @@ const ProjectsCarousel = ({ projects }) => {
             role="group"
             aria-roledescription="diapositiva"
             aria-label={`${project.name}, ${i + 1} de ${projects.length}`}
-            className="w-full shrink-0 snap-start"
+            onClickCapture={(event) => {
+              if (i === index) return;
+              event.preventDefault();
+              event.stopPropagation();
+              goTo(i);
+            }}
+            className="w-full shrink-0 snap-center will-change-transform"
           >
             <QuestCard project={project} />
           </div>
