@@ -29,7 +29,7 @@ export const experience = [
     role: "Desarrollo web Full Stack",
     place: "Fundación Pescar y Pan American Energy",
     period: "09/2021 - 03/2022",
-    desc: "Curso finalizado, con certificación.",
+    desc: "Curso finalizado, con certificación. Incluyó módulos en la plataforma de EducaciónIT: HTML5 y CSS3, JavaScript, SQL, PHP y MySQL.",
     type: "Curso",
   },
   {
