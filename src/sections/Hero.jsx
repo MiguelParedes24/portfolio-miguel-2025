@@ -10,9 +10,21 @@ const socialLinks = [
   { label: 'Correo', href: `mailto:${personalData.email}`, icon: Mail },
 ];
 
+// Parallax sutil con el mouse: solo con puntero fino y sin prefers-reduced-motion.
+const handlePointerMove = (event) => {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+  const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  event.currentTarget.style.setProperty('--mx', x.toFixed(3));
+  event.currentTarget.style.setProperty('--my', y.toFixed(3));
+};
+
 const Hero = () => (
   <section
     id="home"
+    onPointerMove={handlePointerMove}
+    style={{ '--mx': 0, '--my': 0 }}
     className="relative overflow-hidden bg-[radial-gradient(60%_55%_at_80%_35%,rgb(var(--violet)/0.16),transparent)] pt-16 md:flex md:min-h-[44rem] md:items-center md:pt-20"
   >
     {/* Escena de fondo: a la derecha en escritorio, arriba en móvil. Se funde con el fondo de la página. */}
@@ -24,9 +36,13 @@ const Hero = () => (
           width="645"
           height="592"
           fetchPriority="high"
-          className="block h-full w-full"
+          style={{ transform: 'translate(calc(var(--mx) * -10px), calc(var(--my) * -6px)) scale(1.04)' }}
+          className="block h-full w-full transition-transform duration-300 ease-out"
         />
-        <GuideBubble className="absolute left-[24%] top-[30%] w-[44%]">
+        <GuideBubble
+          style={{ transform: 'translate(calc(var(--mx) * 6px), calc(var(--my) * 4px))' }}
+          className="absolute left-[24%] top-[30%] w-[44%] transition-transform duration-300 ease-out"
+        >
           ¡Hola! Acá podés ver mis proyectos.
         </GuideBubble>
       </div>
@@ -35,7 +51,7 @@ const Hero = () => (
       </p>
     </div>
 
-    <div className="relative mx-auto -mt-2 w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 md:mt-0 md:pt-0 md:pb-0 lg:px-8">
+    <div className="relative mx-auto -mt-2 w-full max-w-6xl px-4 pb-16 pt-4 max-sm:pr-12 sm:px-6 md:mt-0 md:pt-0 md:pb-0 lg:px-8">
       {/* Presentación */}
       <div className="md:max-w-[28rem] lg:max-w-[32rem]">
         <p className="inline-flex items-center gap-2 rounded-md border border-accent-text/40 px-3 py-1.5 font-pixel text-sm text-accent-text">

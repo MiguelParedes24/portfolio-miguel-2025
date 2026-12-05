@@ -4,15 +4,16 @@ import walkStrip from '../../assets/images/guide/caminar.webp';
 import idlePose from '../../assets/images/guide/idle.webp';
 import celebratePose from '../../assets/images/guide/celebrar.webp';
 
-// Personaje guía que acompaña el scroll por un carril inferior, como barra de progreso.
-// Es decorativo (aria-hidden): no cambia el contenido ni el foco. El estado de React
-// solo cambia al cambiar de fotograma, de pose o de globo; el avance usa una variable CSS.
+// Personaje guía que baja por un carril vertical a la derecha, pegado a la "pared",
+// al ritmo del scroll. Los rombos del carril son enlaces a cada sección. El personaje
+// es decorativo (aria-hidden); el estado de React solo cambia al cambiar de fotograma,
+// de pose o de globo: el avance usa una variable CSS.
 const checkpoints = [
-  { id: 'about', message: 'Un poco sobre mí.' },
-  { id: 'skills', message: 'Este es mi inventario.' },
-  { id: 'projects', message: 'Estas son mis misiones.' },
-  { id: 'experience', message: 'Mi recorrido.' },
-  { id: 'contact', message: '¿Hablamos?' },
+  { id: 'about', label: 'Sobre mí', message: 'Un poco sobre mí.' },
+  { id: 'skills', label: 'Tecnologías', message: 'Este es mi inventario.' },
+  { id: 'projects', label: 'Proyectos', message: 'Estas son mis misiones.' },
+  { id: 'experience', label: 'Trayectoria', message: 'Mi recorrido.' },
+  { id: 'contact', label: 'Contacto', message: '¿Hablamos?' },
 ];
 
 const FRAMES = 8;
@@ -23,9 +24,7 @@ const GuideWalker = () => {
   const railRef = useRef(null);
   const [frame, setFrame] = useState(0);
   const [moving, setMoving] = useState(false);
-  const [facingLeft, setFacingLeft] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
-  const [onRight, setOnRight] = useState(false);
   const [message, setMessage] = useState(null);
   const [ticks, setTicks] = useState([]);
   const [passed, setPassed] = useState(0);
@@ -62,7 +61,6 @@ const GuideWalker = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       if (!reduced) rail.style.setProperty('--p', progress.toFixed(4));
-      setOnRight(progress > 0.5);
       setAtEnd(progress > 0.985);
 
       let activeIndex = -1;
@@ -78,7 +76,6 @@ const GuideWalker = () => {
       }
 
       if (!reduced && y !== lastY) {
-        setFacingLeft(y < lastY);
         setFrame(Math.floor(y / PX_PER_FRAME) % FRAMES);
         setMoving(true);
         window.clearTimeout(stopTimer);
@@ -112,42 +109,66 @@ const GuideWalker = () => {
   }, []);
 
   const greet = () => {
-    setMessage('¡Hola! Seguí bajando.');
-    window.setTimeout(() => setMessage(null), 2800);
+    setMessage('¡Hola! Tocá un rombo para saltar de sección.');
+    window.setTimeout(() => setMessage(null), 3200);
   };
 
   return (
-    <div
+    <nav
       ref={railRef}
-      aria-hidden="true"
-      style={{ '--p': 0, '--sw': '2.1rem' }}
-      className="pointer-events-none fixed inset-x-3 bottom-1 z-40 h-16 sm:inset-x-6 sm:h-20 sm:[--sw:2.6rem]"
+      aria-label="Recorrido por secciones"
+      style={{ '--p': 0, '--sw': '1.7rem', '--sh': '3.1rem' }}
+      className="pointer-events-none fixed bottom-6 right-1 top-20 z-40 w-10 sm:right-3 sm:w-14 sm:[--sh:5.4rem] sm:[--sw:2.98rem]"
     >
-      <div className="absolute inset-x-0 bottom-1 h-0.5 bg-accent-text/25" />
-      {ticks.map((tick, index) => (
-        <span
-          key={checkpoints[index].id}
-          style={{ left: `${tick * 100}%` }}
-          className={`absolute bottom-0 h-2 w-2 -translate-x-1/2 rotate-45 ${
-            index < passed ? 'bg-accent' : 'bg-line'
-          }`}
-        />
-      ))}
+      <div aria-hidden="true" className="absolute inset-y-0 right-1.5 w-0.5 bg-accent-text/25" />
+
+      <ul>
+        {ticks.map((tick, index) => {
+          const { id, label } = checkpoints[index];
+          return (
+            <li
+              key={id}
+              style={{ top: `calc(${tick} * (100% - var(--sh)) + var(--sh) / 2)` }}
+              className="absolute right-0 -translate-y-1/2"
+            >
+              <a
+                href={`#${id}`}
+                aria-label={`Ir a ${label}`}
+                className="group pointer-events-auto relative flex h-6 w-6 items-center justify-center rounded focus-visible:outline-2"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2.5 w-2.5 rotate-45 transition-transform duration-200 group-hover:scale-150 group-focus-visible:scale-150 ${
+                    index < passed ? 'bg-accent' : 'bg-line'
+                  }`}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-full mr-2 hidden whitespace-nowrap rounded border border-accent bg-night px-2 py-0.5 font-pixel text-xs text-[rgb(232_238_255)] group-hover:block group-focus-visible:block"
+                >
+                  {label}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
 
       <div
+        aria-hidden="true"
         onClick={greet}
-        style={{ left: 'calc(var(--p) * (100% - var(--sw)))', width: 'var(--sw)' }}
-        className="pointer-events-auto absolute bottom-1.5 h-14 cursor-pointer sm:h-[4.5rem]"
+        style={{ top: 'calc(var(--p) * (100% - var(--sh)))', width: 'var(--sw)', height: 'var(--sh)' }}
+        className="pointer-events-auto absolute right-3 cursor-pointer"
       >
         {message && (
           <GuideBubble
-            className={`absolute bottom-full mb-3 w-max max-w-[11rem] ${onRight ? 'right-0' : 'left-0'}`}
-            tailClassName={onRight ? 'right-4' : 'left-4'}
+            className="absolute right-full top-1/2 mr-3 w-max max-w-[10rem] -translate-y-1/2"
+            tailClassName="hidden"
           >
             {message}
           </GuideBubble>
         )}
-        <div className={`relative h-full w-full ${facingLeft ? '-scale-x-100' : ''}`}>
+        <div className="relative h-full w-full">
           {moving ? (
             <div
               className="h-full w-full bg-no-repeat"
@@ -166,7 +187,7 @@ const GuideWalker = () => {
           )}
         </div>
       </div>
-    </div>
+    </nav>
   );
 };
 
