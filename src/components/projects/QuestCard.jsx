@@ -36,7 +36,7 @@ const DetailTitle = ({ children }) => (
 // El detalle (problema, alcance y capturas) queda en un <details> nativo.
 const QuestCard = ({ project }) => {
   const status = project.status ? statusStyles[project.status] : null;
-  const hasDetails = project.problem || project.features || project.screenshots?.length;
+  const hasDetails = project.problem || project.features || project.learned || project.screenshots?.length;
 
   return (
     <article className="panel h-full overflow-hidden transition duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5 md:grid md:grid-cols-[1fr_minmax(0,15rem)] lg:grid-cols-[1fr_minmax(0,22rem)]">
@@ -109,6 +109,12 @@ const QuestCard = ({ project }) => {
                   <div>
                     <DetailTitle>Problema que resuelve</DetailTitle>
                     <p className="mt-1">{project.problem}</p>
+                  </div>
+                )}
+                {project.learned && (
+                  <div>
+                    <DetailTitle>Qué aprendí</DetailTitle>
+                    <p className="mt-1">{project.learned}</p>
                   </div>
                 )}
                 <ScreenshotGallery project={project} />

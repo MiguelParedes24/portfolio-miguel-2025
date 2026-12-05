@@ -13,7 +13,7 @@ import supportdeskCover from '../assets/images/projects/supportdesk-ai-cover.web
 //
 // Campos:
 //   id, name, kind ('featured' | 'secondary'), type, status?, summary   → obligatorios
-//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, demoAccess?, icon?, cover?, screenshots?  → opcionales
+//   problem?, features?, featuresLabel?, role?, stack?, stackLabel?, repo?, demo?, demoNote?, demoAccess?, learned?, icon?, cover?, screenshots?  → opcionales
 // Los campos opcionales solo se muestran si existen: no se completan con suposiciones.
 // `icon` y `cover` son ilustraciones del Tablero de Misiones (no capturas).
 // `screenshots` es una lista de capturas reales: [{ src, alt }] (import desde src/assets/images/projects/).
@@ -60,6 +60,8 @@ export const projects = [
       "Sistema de gestión de transporte escolar desarrollado por un equipo de 5 integrantes con metodología Agile.",
     problem: "Organizar y gestionar el transporte escolar.",
     role: "Desarrollador. Trabajé en el enrutado del sistema, aporté en el diseño y mantuve una comunicación efectiva con el equipo.",
+    learned:
+      "Trabajo en equipo y desarrollo de un sistema de gestión de punta a punta: análisis y diseño, documentación, desarrollo y presentación.",
     stack: ["PHP", "Laravel", "MySQL", "Bootstrap", "JavaScript"],
   },
   {
