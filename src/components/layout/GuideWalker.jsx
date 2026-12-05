@@ -29,6 +29,7 @@ const GuideWalker = () => {
   const [ticks, setTicks] = useState([]);
   const [passed, setPassed] = useState(0);
   const [title, setTitle] = useState(null);
+  const [epoch, setEpoch] = useState(0);
   const pendingRef = useRef(null);
   const activeRef = useRef(null);
   const titleTimerRef = useRef(0);
@@ -49,6 +50,9 @@ const GuideWalker = () => {
     let currentId = null;
     let raf = 0;
     let bubbleTimer = 0;
+    let sayTimer = 0;
+    let lastSectionAt = 0;
+    const said = new Set();
 
     const show = (text) => {
       setMessage(text);
@@ -90,7 +94,10 @@ const GuideWalker = () => {
       }
       if (nextId !== currentId) {
         currentId = nextId;
-        if (nextId) show(checkpoints[activeIndex].message);
+        if (nextId) {
+          lastSectionAt = Date.now();
+          show(checkpoints[activeIndex].message);
+        }
       }
 
       if (!reduced && y !== lastY) {
@@ -107,19 +114,48 @@ const GuideWalker = () => {
       onScroll();
     };
 
-    const onSay = (event) => show(event.detail);
+    // Comentarios de las secciones: esperan 2 s sin nuevas acciones, no se repiten y se
+    // descartan si el personaje acaba de hablar por un cambio de sección.
+    const onSay = (event) => {
+      const text = event.detail;
+      window.clearTimeout(sayTimer);
+      if (said.has(text)) return;
+      sayTimer = window.setTimeout(() => {
+        if (Date.now() - lastSectionAt < 3500) return;
+        said.add(text);
+        show(text);
+      }, 2000);
+    };
+
+    // Al volver de otra pestaña o de otra página, el navegador puede haber pausado los
+    // fotogramas de animación y el personaje quedar sin dibujar: se recalcula todo.
+    const refresh = () => {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+      measureTicks();
+      update();
+      setEpoch((value) => value + 1);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
 
     measureTicks();
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener(GUIDE_SAY_EVENT, onSay);
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', onVisible);
     const settle = window.setTimeout(measureTicks, 800);
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener(GUIDE_SAY_EVENT, onSay);
+      window.removeEventListener('pageshow', refresh);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.clearTimeout(sayTimer);
       window.cancelAnimationFrame(raf);
       window.clearTimeout(bubbleTimer);
       window.clearTimeout(settle);
@@ -201,7 +237,7 @@ const GuideWalker = () => {
             {title}
           </p>
         )}
-        <div className="relative h-full w-full">
+        <div key={epoch} className="relative h-full w-full">
           {atEnd ? (
             <img
               src={celebratePose}
