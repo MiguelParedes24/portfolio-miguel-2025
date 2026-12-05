@@ -23,6 +23,7 @@ const GuideWalker = () => {
   const railRef = useRef(null);
   const [frame, setFrame] = useState(0);
   const [atEnd, setAtEnd] = useState(false);
+  const [nearEnd, setNearEnd] = useState(false);
   const [message, setMessage] = useState(null);
   const [ticks, setTicks] = useState([]);
   const [passed, setPassed] = useState(0);
@@ -60,6 +61,7 @@ const GuideWalker = () => {
       const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       if (!reduced) rail.style.setProperty('--p', progress.toFixed(4));
       setAtEnd(progress > 0.985);
+      setNearEnd(progress > 0.85);
 
       let activeIndex = -1;
       checkpoints.forEach(({ id }, index) => {
@@ -162,7 +164,7 @@ const GuideWalker = () => {
       >
         {message && !labelOpen && (
           <GuideBubble
-            className="absolute right-full top-1/2 mr-3 w-max max-w-[10rem] -translate-y-1/2"
+            className={`absolute right-0 w-max max-w-[10rem] ${nearEnd ? 'bottom-full mb-2' : 'top-full mt-2'}`}
             tailClassName="hidden"
           >
             {message}
