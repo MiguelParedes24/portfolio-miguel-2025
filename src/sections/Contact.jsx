@@ -16,7 +16,7 @@ const contactLinks = [
 ];
 
 const Contact = () => (
-  <Section id="contact" eyebrow="Contacto" title="Contacto">
+  <Section id="contact" eyebrow="Siguiente paso" title="Contacto">
     <p className="mt-4 max-w-2xl text-lg text-muted">
       Estoy buscando mi primera posición Trainee/Junior. El correo o LinkedIn son la forma más
       directa de contactarme.
@@ -32,13 +32,13 @@ const Contact = () => (
               href={link.href}
               {...(link.download ? { download: link.download } : {})}
               {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group flex items-center gap-3 rounded-md border border-line bg-surface p-4 transition sm:gap-4 sm:p-5 duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5"
+              className="group flex items-center gap-3 panel p-4 transition sm:gap-4 sm:p-5 duration-200 hover:border-accent-text motion-safe:hover:-translate-y-0.5"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-surface-2 text-accent-text">
                 <Icon size={20} aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-xs uppercase tracking-widest text-muted">
+                <span className="block font-pixel text-sm text-accent-text">
                   {link.label}
                 </span>
                 <span className="block text-sm font-medium [overflow-wrap:anywhere] sm:text-base">{link.value}</span>

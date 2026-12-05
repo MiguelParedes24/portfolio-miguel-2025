@@ -2,7 +2,7 @@
 const SectionHeading = ({ id, eyebrow, title, className = '' }) => (
   <div className={className}>
     {eyebrow && (
-      <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent-text">
+      <p className="mb-3 font-pixel text-base text-accent-text">
         {eyebrow}
       </p>
     )}
