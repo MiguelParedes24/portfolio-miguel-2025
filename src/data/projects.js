@@ -3,6 +3,8 @@ import caesartalkCover from '../assets/images/projects/caesartalk-cover.webp';
 import busifyIcon from '../assets/images/projects/busify-icon.webp';
 import busifyCover from '../assets/images/projects/busify-cover.webp';
 import restoAurelionIcon from '../assets/images/projects/resto-aurelion-icon.webp';
+import aliceIcon from '../assets/images/projects/alice-icon.webp';
+import aliceCover from '../assets/images/projects/alice-cover.webp';
 import restoAurelionCover from '../assets/images/projects/resto-aurelion-cover.webp';
 import stockwiseIcon from '../assets/images/projects/stockwise-icon.webp';
 import stockwiseCover from '../assets/images/projects/stockwise-cover.webp';
@@ -81,6 +83,16 @@ export const projects = [
     learned:
       "A manejarme en el entorno de Visual Studio para trabajar con .NET, aprendiendo la herramienta a medida que avanzaba. El proyecto retoma una idea que tuve en la universidad.",
     stack: ["Angular", "TypeScript", "C# (.NET Core)", "SCSS", "SQL Server"],
+  },
+  {
+    id: "alice",
+    icon: aliceIcon,
+    cover: aliceCover,
+    name: "Alice",
+    kind: "secondary",
+    type: "Proyecto personal",
+    status: "in-development",
+    summary: "Agente de IA pensado como asistente virtual para ayudarme en mi computadora. Todavía está en desarrollo.",
   },
   {
     id: "stockwise",
