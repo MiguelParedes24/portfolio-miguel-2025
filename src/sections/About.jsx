@@ -30,7 +30,7 @@ const About = () => {
   return (
     <Section id="about" eyebrow="Perfil" title="Sobre mí">
       <div className="mt-10 grid gap-10 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-7">
+        <div data-reveal className="md:col-span-7">
           <div role="tablist" aria-label="Sobre mí" className="flex flex-wrap gap-2">
             {aboutTabs.map((tab, index) => {
               const selected = tab.id === activeId;
@@ -77,7 +77,7 @@ const About = () => {
 
         </div>
 
-        <div className="self-start md:col-span-5">
+        <div data-reveal className="self-start md:col-span-5">
           <img
             src={portrait}
             alt="Retrato pixel art de Miguel con auriculares, frente a una ciudad nocturna"

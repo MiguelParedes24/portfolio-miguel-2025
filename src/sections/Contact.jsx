@@ -17,7 +17,7 @@ const contactLinks = [
 
 const Contact = () => (
   <Section id="contact" eyebrow="Siguiente paso" title="Contacto">
-    <p className="mt-4 max-w-2xl text-lg text-muted">
+    <p data-reveal className="mt-4 max-w-2xl text-lg text-muted">
       Estoy buscando mi primera posición Trainee/Junior. El correo o LinkedIn son la forma más
       directa de contactarme.
     </p>
@@ -27,7 +27,7 @@ const Contact = () => (
         const Icon = link.icon;
         const isExternal = link.href.startsWith('http');
         return (
-          <li key={link.label} className="min-w-0">
+          <li key={link.label} data-reveal className="min-w-0">
             <a
               href={link.href}
               {...(link.download ? { download: link.download } : {})}

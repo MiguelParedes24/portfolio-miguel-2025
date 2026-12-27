@@ -96,12 +96,12 @@ const Skills = () => {
 
   return (
     <Section id="skills" eyebrow="Inventario" title="Tecnologías">
-      <p className="mt-4 max-w-2xl text-lg text-muted">
+      <p data-reveal className="mt-4 max-w-2xl text-lg text-muted">
         Agrupadas según cómo las usé, sin niveles de dominio: no todas tienen el mismo recorrido. Tocá una para ver dónde
         aparece.
       </p>
 
-      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" aria-label="Referencias de estado">
+      <ul data-reveal className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" aria-label="Referencias de estado">
         {skillStatuses.map((status) => (
           <li key={status.id} className="flex items-center gap-2">
             <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-sm ${slotStyles[status.id].dot}`} />
@@ -117,6 +117,7 @@ const Skills = () => {
           return (
             <article
               key={group.id}
+              data-reveal
               className="panel grid gap-4 p-4 sm:p-5 md:grid-cols-[13rem_1fr] md:items-center"
             >
               <h3 className="flex items-center gap-3 text-xl font-bold">

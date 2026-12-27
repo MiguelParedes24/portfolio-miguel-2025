@@ -6,7 +6,7 @@ const Experience = () => (
   <Section id="experience" eyebrow="Bitácora" title="Formación y experiencia">
     <ol className="mt-10 max-w-3xl border-l-2 border-accent-text/40">
       {experience.map((item) => (
-        <li key={item.id} className="relative pb-10 pl-8 last:pb-0">
+        <li key={item.id} data-reveal className="relative pb-10 pl-8 last:pb-0">
           <span
             aria-hidden="true"
             className="absolute -left-px top-1.5 h-3 w-3 -translate-x-1/2 rotate-45 border-2 border-bg bg-accent"

@@ -164,30 +164,16 @@
   display: none;
 }
 
-/* Carga de sección: barra segmentada (12 pasos) y salida suave al terminar. Solo si hay movimiento. */
-.section-loader-bar {
-  width: 0;
-}
-
+/* Cascada: los bloques de cada sección suben y aparecen a medida que se hace scroll. */
 @media (prefers-reduced-motion: no-preference) {
-  .section-loader.is-running {
-    animation: loader-out 200ms ease forwards;
-    animation-delay: var(--load-ms);
-  }
-
-  .section-loader.is-running .section-loader-bar {
-    animation: loader-fill var(--load-ms) steps(12, end) forwards;
-  }
-}
-
-@keyframes loader-fill {
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes loader-out {
-  to {
+  [data-reveal] {
     opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 450ms ease, transform 450ms ease;
+  }
+
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
   }
 }
