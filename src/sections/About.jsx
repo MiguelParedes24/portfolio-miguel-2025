@@ -31,7 +31,7 @@ const About = () => {
     <Section id="about" eyebrow="Perfil" title="Sobre mí">
       <div className="mt-10 grid gap-10 md:grid-cols-12 md:gap-12">
         <div data-reveal className="md:col-span-7">
-          <div role="tablist" aria-label="Sobre mí" className="flex flex-wrap gap-2">
+          <div role="tablist" aria-label="Sobre mí" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {aboutTabs.map((tab, index) => {
               const selected = tab.id === activeId;
               return (
