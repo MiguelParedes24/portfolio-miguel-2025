@@ -222,7 +222,7 @@ const GuideWalker = () => {
       >
         {message && (
           <GuideBubble
-            className="absolute right-full top-1/2 mr-3 w-max max-w-[10rem] -translate-y-1/2"
+            className="absolute right-full top-1/2 mr-3 w-max max-w-[10rem] -translate-y-1/2 max-sm:hidden"
             tailClassName="hidden"
           >
             {message}
